@@ -1,0 +1,87 @@
+
+[
+  {
+    "id": 1,
+    "titulo": "Seis de cuervos",
+    "autor": "Leigh Bardugo",
+    "genero": "Fantasía",
+    "precio": 22.90
+  },
+  {
+    "id": 2,
+    "titulo": "Las doce vueltas del carrusel",
+    "autor": "Laia Soler",
+    "genero": "Realismo mágico",
+    "precio": 19.50
+  },
+  {
+    "id": 3,
+    "titulo": "Amanecer rojo",
+    "autor": "Pierce Brown",
+    "genero": "Ciencia ficción",
+    "precio": 21.00
+  },
+  {
+    "id": 4,
+    "titulo": "Orgullo y prejuicio",
+    "autor": "Jane Austen",
+    "genero": "Romance",
+    "precio": 12.95
+  },
+  {
+    "id": 5,
+    "titulo": "Todas las criaturas oscuras",
+    "autor": "Paula Gallego",
+    "genero": "Fantasía",
+    "precio": 18.90
+  },
+  {
+    "id": 6,
+    "titulo": "El Hobbit",
+    "autor": "J. R. R. Tolkien",
+    "genero": "Fantasía",
+    "precio": 16.50
+  },
+  {
+    "id": 7,
+    "titulo": "1984",
+    "autor": "George Orwell",
+    "genero": "Ciencia ficción",
+    "precio": 14.00
+  },
+  {
+    "id": 8,
+    "titulo": "La química del amor",
+    "autor": "Ali Hazelwood",
+    "genero": "Romance",
+    "precio": 15.75
+  },
+  {
+    "id": 9,
+    "titulo": "Alguien está mintiendo",
+    "autor": "Karen M. McManus",
+    "genero": "Misterio",
+    "precio": 17.90
+  },
+  {
+    "id": 10,
+    "titulo": "La historia interminable",
+    "autor": "Michael Ende",
+    "genero": "Fantasía",
+    "precio": 18.00
+  },
+  {
+    "id": 11,
+    "titulo": "Despierta",
+    "autor": "Beth Revis",
+    "genero": "Ciencia ficción",
+    "precio": 16.95
+  },
+  {
+    "id": 12,
+    "titulo": "Los siete maridos de Evelyn Hugo",
+    "autor": "Taylor Jenkins Reid",
+    "genero": "Romance",
+    "precio": 18.50
+  }
+]
