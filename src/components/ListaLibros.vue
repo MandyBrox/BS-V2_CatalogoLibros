@@ -16,7 +16,7 @@ defineEmits(['añadir-carrito'])
     <div
       v-for="libro in libros"
       :key="libro.id"
-      class="col-md-4 mb-4"
+      class="col-12 col-sm-6 col-lg-4 mb-4"
     >
       <TarjetaLibro
         :libro="libro"

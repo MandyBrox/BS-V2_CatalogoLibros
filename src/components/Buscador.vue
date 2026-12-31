@@ -14,7 +14,7 @@ defineEmits([
 </script>
 
 <template>
-  <div class="row g-3 mb-4">
+  <div class="row g-3 mb-4 buscador-panel">
 
     <!-- Buscador -->
     <div class="col-md-4">

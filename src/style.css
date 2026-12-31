@@ -55,3 +55,185 @@ p {
   background-color: #30201E;
   border-color: #30201E;
 }
+
+header {
+  background-color: #4A302D;
+  border-bottom: 4px solid #873D4B;
+}
+
+header h1 {
+  color: #FFFCF7;
+  font-size: 2.5rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+header p {
+  color: #D8C8B5;
+  font-style: italic;
+}
+
+header .btn-dark {
+  background-color: #873D4B;
+  border-color: #873D4B;
+}
+
+header .btn-dark:hover {
+  background-color: #6F303D;
+}
+
+.libro-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(74, 48, 45, 0.08);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.libro-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 18px rgba(74, 48, 45, 0.14);
+}
+
+.libro-titulo {
+  font-size: 1.15rem;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.libro-autor {
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+}
+
+.libro-genero {
+  align-self: flex-start;
+  background-color: #F0E4E0;
+  color: var(--accent);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  margin-bottom: 16px;
+}
+
+.libro-precio {
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.libro-portada {
+  height: 220px;
+  background-color: #EAE1D5;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+.buscador-panel {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin-left: 0;
+  margin-right: 0;
+  box-shadow: 0 4px 12px rgba(74, 48, 45, 0.06);
+}
+
+.buscador-panel .form-label {
+  color: var(--text);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.buscador-panel .form-control,
+.buscador-panel .form-select {
+  border-color: var(--border);
+  background-color: #FFFCF7;
+  color: var(--text);
+}
+
+.buscador-panel .form-control:focus,
+.buscador-panel .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.2rem rgba(135, 61, 75, 0.15);
+}
+
+/* Panel lateral del carrito */
+.offcanvas {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.offcanvas-header {
+  background-color: var(--text);
+  color: var(--card);
+  border-bottom: 4px solid var(--accent);
+}
+
+.offcanvas-header h5 {
+  color: var(--card);
+  font-size: 1.4rem;
+}
+
+.offcanvas-header .btn-close {
+  filter: invert(1);
+}
+
+/* Productos del carrito */
+.offcanvas-body h6 {
+  color: var(--text);
+  font-weight: bold;
+}
+
+.offcanvas-body .border-bottom {
+  border-color: var(--border) !important;
+}
+
+.offcanvas-body .border-top {
+  border-color: var(--border) !important;
+}
+
+/* Botones de cantidades */
+.offcanvas-body .btn-outline-secondary {
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.offcanvas-body .btn-outline-secondary:hover {
+  background-color: var(--text);
+  color: var(--card);
+}
+
+/* Botón eliminar */
+.offcanvas-body .btn-outline-danger {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.offcanvas-body .btn-outline-danger:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+@media (max-width: 576px) {
+  .libro-portada {
+    height: 260px;
+  }
+
+  .libro-card {
+    padding: 16px;
+  }
+
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  header .container {
+    gap: 12px;
+  }
+}

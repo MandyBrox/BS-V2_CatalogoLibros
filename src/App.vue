@@ -88,20 +88,27 @@ const totalCarrito = computed(() => {
 </script>
 
 <template>
-  <main class="container py-4">
-    <h1 class="text-center mb-4">Librería BookNook</h1>
+  <header class="py-4 px-3 mb-4">
+    <div class="container d-flex justify-content-between align-items-center">
 
-    <div class="text-end mb-4">
+      <div>
+        <h1 class="mb-1">BookNook</h1>
+        <p class="mb-0">Librerías para dejar volar la imaginación</p>
+      </div>
+
       <button
         class="btn btn-dark"
         type="button"
         data-bs-toggle="offcanvas"
         data-bs-target="#carritoOffcanvas"
       >
-        <i class="bi bi-cart3"></i>
         Mi carrito ({{ carrito.length }})
       </button>
+
     </div>
+  </header>
+
+  <main class="container py-4">
 
     <Buscador
       v-model:busqueda="busqueda"
@@ -110,18 +117,21 @@ const totalCarrito = computed(() => {
       :generos="generos"
     />
 
-    <ListaLibros :libros="librosFiltrados"
-      @añadir-carrito="añadirAlCarrito" />
+    <ListaLibros
+      :libros="librosFiltrados"
+      @añadir-carrito="añadirAlCarrito"
+    />
 
     <p v-if="librosFiltrados.length === 0" class="text-center mt-4">
       No hay resultados.
     </p>
 
-    <Carrito
-      :carrito="carrito"
-      @incrementar="incrementarCantidad"
-      @decrementar="decrementarCantidad"
-      @eliminar="eliminarDelCarrito"
-    />
   </main>
+
+  <Carrito
+    :carrito="carrito"
+    @incrementar="incrementarCantidad"
+    @decrementar="decrementarCantidad"
+    @eliminar="eliminarDelCarrito"
+  />
 </template>

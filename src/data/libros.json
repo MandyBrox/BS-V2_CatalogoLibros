@@ -5,83 +5,95 @@
     "titulo": "Seis de cuervos",
     "autor": "Leigh Bardugo",
     "genero": "Fantasía",
-    "precio": 22.90
+    "precio": 22.90,
+    "imagen": "seis-de-cuervos.jpg"
   },
   {
     "id": 2,
-    "titulo": "Las doce vueltas del carrusel",
+    "titulo": "Nosotros después de las doce",
     "autor": "Laia Soler",
     "genero": "Realismo mágico",
-    "precio": 19.50
+    "precio": 19.50,
+    "imagen": "nosotros-despues.webp"
   },
   {
     "id": 3,
     "titulo": "Amanecer rojo",
     "autor": "Pierce Brown",
     "genero": "Ciencia ficción",
-    "precio": 21.00
+    "precio": 21.00,
+    "imagen": "amanecer-rojo.jpg"
   },
   {
     "id": 4,
     "titulo": "Orgullo y prejuicio",
     "autor": "Jane Austen",
     "genero": "Romance",
-    "precio": 12.95
+    "precio": 12.95,
+    "imagen": "orgullo-y-prejuicio.jpg"
   },
   {
     "id": 5,
     "titulo": "Todas las criaturas oscuras",
     "autor": "Paula Gallego",
     "genero": "Fantasía",
-    "precio": 18.90
+    "precio": 18.90,
+    "imagen": "criaturas-oscuras.jpg"
   },
   {
     "id": 6,
     "titulo": "El Hobbit",
     "autor": "J. R. R. Tolkien",
     "genero": "Fantasía",
-    "precio": 16.50
+    "precio": 16.50,
+    "imagen": "hobbit.jpg"
   },
   {
     "id": 7,
     "titulo": "1984",
     "autor": "George Orwell",
     "genero": "Ciencia ficción",
-    "precio": 14.00
+    "precio": 14.00,
+    "imagen": "1984.webp"
   },
   {
     "id": 8,
     "titulo": "La química del amor",
     "autor": "Ali Hazelwood",
     "genero": "Romance",
-    "precio": 15.75
+    "precio": 15.75,
+    "imagen": "quimica-amor.jpg"
   },
   {
     "id": 9,
     "titulo": "Alguien está mintiendo",
     "autor": "Karen M. McManus",
     "genero": "Misterio",
-    "precio": 17.90
+    "precio": 17.90,
+    "imagen": "mintiendo.jpg"
   },
   {
     "id": 10,
     "titulo": "La historia interminable",
     "autor": "Michael Ende",
     "genero": "Fantasía",
-    "precio": 18.00
+    "precio": 18.00,
+    "imagen": "historia-interminable.webp"
   },
   {
     "id": 11,
     "titulo": "Despierta",
     "autor": "Beth Revis",
     "genero": "Ciencia ficción",
-    "precio": 16.95
+    "precio": 16.95,
+    "imagen": "despierta.jpg"
   },
   {
     "id": 12,
     "titulo": "Los siete maridos de Evelyn Hugo",
     "autor": "Taylor Jenkins Reid",
     "genero": "Romance",
-    "precio": 18.50
+    "precio": 18.50,
+    "imagen": "evelyn-hugo.jpg"
   }
 ]
