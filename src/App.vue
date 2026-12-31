@@ -110,6 +110,10 @@ const totalCarrito = computed(() => {
 
   <main class="container py-4">
 
+    <div class="catalogo-heading mt-3 mb-4">
+      <h2>Explora nuestros libros</h2>
+    </div>
+
     <Buscador
       v-model:busqueda="busqueda"
       v-model:generoSeleccionado="generoSeleccionado"

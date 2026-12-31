@@ -240,7 +240,7 @@ header .btn-dark:hover {
 
 .libro-portada {
   height: 220px;
-  background-color: #EAE1D5;
+  background-color: transparent;
   border-radius: 8px;
   margin-bottom: 16px;
   display: flex;
@@ -253,4 +253,10 @@ header .btn-dark:hover {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.catalogo-heading h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 60px;
 }
