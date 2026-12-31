@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import librosData from './data/libros.json'
 import ListaLibros from './components/ListaLibros.vue'
 import Buscador from './components/Buscador.vue'
@@ -10,6 +10,8 @@ const busqueda = ref('')
 const generoSeleccionado = ref('')
 const ordenPrecio = ref('')
 const carrito = ref([])
+const paginaActual = ref(1)
+const librosPorPagina = 8
 
 const generos = computed(() => {
   return [...new Set(libros.value.map(libro => libro.genero))]
@@ -39,6 +41,19 @@ const librosFiltrados = computed(() => {
   }
 
   return resultado
+})
+
+const totalPaginas = computed(() => {
+  return Math.ceil(librosFiltrados.value.length / librosPorPagina)
+})
+
+const librosPaginados = computed(() => {
+  const inicio = (paginaActual.value - 1) * librosPorPagina
+
+  return librosFiltrados.value.slice(
+    inicio,
+    inicio + librosPorPagina
+  )
 })
 
 const añadirAlCarrito = (libro) => {
@@ -85,6 +100,10 @@ const totalCarrito = computed(() => {
     return total + item.precio * item.cantidad
   }, 0)
 })
+
+watch([busqueda, generoSeleccionado, ordenPrecio], () => {
+  paginaActual.value = 1
+})
 </script>
 
 <template>
@@ -122,9 +141,49 @@ const totalCarrito = computed(() => {
     />
 
     <ListaLibros
-      :libros="librosFiltrados"
+      :libros="librosPaginados"
       @añadir-carrito="añadirAlCarrito"
     />
+
+    <nav v-if="totalPaginas > 1" class="mt-4">
+      <ul class="pagination justify-content-center">
+
+        <li class="page-item" :class="{ disabled: paginaActual === 1 }">
+          <button
+            class="page-link"
+            @click="paginaActual--"
+            :disabled="paginaActual === 1"
+          >
+            Anterior
+          </button>
+        </li>
+
+        <li
+          v-for="pagina in totalPaginas"
+          :key="pagina"
+          class="page-item"
+          :class="{ active: paginaActual === pagina }"
+        >
+          <button
+            class="page-link"
+            @click="paginaActual = pagina"
+          >
+            {{ pagina }}
+          </button>
+        </li>
+
+        <li class="page-item" :class="{ disabled: paginaActual === totalPaginas }">
+          <button
+            class="page-link"
+            @click="paginaActual++"
+            :disabled="paginaActual === totalPaginas"
+          >
+            Siguiente
+          </button>
+        </li>
+
+      </ul>
+    </nav>
 
     <p v-if="librosFiltrados.length === 0" class="text-center mt-4">
       No hay resultados.
