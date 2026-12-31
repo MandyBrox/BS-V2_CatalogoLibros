@@ -3,11 +3,13 @@ import { ref, computed } from 'vue'
 import librosData from './data/libros.json'
 import ListaLibros from './components/ListaLibros.vue'
 import Buscador from './components/Buscador.vue'
+import Carrito from './components/Carrito.vue'
 
 const libros = ref(librosData)
 const busqueda = ref('')
 const generoSeleccionado = ref('')
 const ordenPrecio = ref('')
+const carrito = ref([])
 
 const generos = computed(() => {
   return [...new Set(libros.value.map(libro => libro.genero))]
@@ -38,11 +40,68 @@ const librosFiltrados = computed(() => {
 
   return resultado
 })
+
+const añadirAlCarrito = (libro) => {
+  const libroExistente = carrito.value.find(
+    item => item.id === libro.id
+  )
+
+  if (libroExistente) {
+    libroExistente.cantidad++
+  } else {
+    carrito.value.push({
+      ...libro,
+      cantidad: 1
+    })
+  }
+}
+
+const incrementarCantidad = (id) => {
+  const libro = carrito.value.find(item => item.id === id)
+
+  if (libro) {
+    libro.cantidad++
+  }
+}
+
+const decrementarCantidad = (id) => {
+  const libro = carrito.value.find(item => item.id === id)
+
+  if (libro) {
+    if (libro.cantidad > 1) {
+      libro.cantidad--
+    } else {
+      carrito.value = carrito.value.filter(item => item.id !== id)
+    }
+  }
+}
+
+const eliminarDelCarrito = (id) => {
+  carrito.value = carrito.value.filter(item => item.id !== id)
+}
+
+const totalCarrito = computed(() => {
+  return carrito.value.reduce((total, item) => {
+    return total + item.precio * item.cantidad
+  }, 0)
+})
 </script>
 
 <template>
   <main class="container py-4">
     <h1 class="text-center mb-4">Librería BookNook</h1>
+
+    <div class="text-end mb-4">
+      <button
+        class="btn btn-dark"
+        type="button"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#carritoOffcanvas"
+      >
+        <i class="bi bi-cart3"></i>
+        Mi carrito ({{ carrito.length }})
+      </button>
+    </div>
 
     <Buscador
       v-model:busqueda="busqueda"
@@ -51,10 +110,18 @@ const librosFiltrados = computed(() => {
       :generos="generos"
     />
 
-    <ListaLibros :libros="librosFiltrados" />
+    <ListaLibros :libros="librosFiltrados"
+      @añadir-carrito="añadirAlCarrito" />
 
     <p v-if="librosFiltrados.length === 0" class="text-center mt-4">
       No hay resultados.
     </p>
+
+    <Carrito
+      :carrito="carrito"
+      @incrementar="incrementarCantidad"
+      @decrementar="decrementarCantidad"
+      @eliminar="eliminarDelCarrito"
+    />
   </main>
 </template>

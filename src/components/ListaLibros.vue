@@ -7,6 +7,8 @@ defineProps({
     required: true
   }
 })
+
+defineEmits(['añadir-carrito'])
 </script>
 
 <template>
@@ -16,7 +18,10 @@ defineProps({
       :key="libro.id"
       class="col-md-4 mb-4"
     >
-      <TarjetaLibro :libro="libro" />
+      <TarjetaLibro
+        :libro="libro"
+        @añadir-carrito="$emit('añadir-carrito', $event)"
+      />
     </div>
   </div>
 </template>

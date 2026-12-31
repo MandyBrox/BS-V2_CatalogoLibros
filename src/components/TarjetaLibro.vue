@@ -5,6 +5,8 @@ defineProps({
     required: true
   }
 })
+
+defineEmits(['añadir-carrito'])
 </script>
 
 <template>
@@ -13,5 +15,11 @@ defineProps({
     <p class="text-muted mb-1">{{ libro.autor }}</p>
     <p class="small">{{ libro.genero }}</p>
     <strong class="mt-auto">{{ libro.precio.toFixed(2) }} €</strong>
+    <button
+      class="btn btn-primary mt-3"
+      @click="$emit('añadir-carrito', libro)"
+    >
+      Añadir al carrito
+    </button>
   </div>
 </template>
