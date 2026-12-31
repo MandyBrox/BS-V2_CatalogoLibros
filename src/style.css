@@ -260,3 +260,26 @@ header .btn-dark:hover {
   font-weight: bold;
   margin-bottom: 60px;
 }
+
+.pagination .page-link {
+  background-color: var(--card);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.pagination .page-link:hover {
+  background-color: #F0E4E0;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+  background-color: #EAE1D5;
+  color: #A99B90;
+}
